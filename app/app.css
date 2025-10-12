@@ -1,16 +1,274 @@
 @import "tailwindcss" source(".");
 
+
 @theme {
   --font-sans:
     "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+/* ===== Header CTA exact match ===== */
+.btn-cta {
+  background-image: linear-gradient(90deg, #7c3aed 0%, #2563eb 100%); /* from-purple-600 to-blue-600 */
+  background-size: 200% 200%;
+  color: #fff;
+  border-radius: 9999px;
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.6s ease;
+}
+.btn-cta:hover {
+  background-image: linear-gradient(90deg, #7c3aed 0%, #1d4ed8 100%); /* hover: to-blue-700 */
+  background-position: 100% 50%;
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+.btn-cta.btn-lighting { position: relative; overflow: hidden; }
+.btn-cta.btn-lighting::after {
+  content: "";
+  position: absolute;
+  inset: -120% -150% auto auto;
+  width: 280%;
+  height: 280%;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.4), rgba(255,255,255,0) 45%);
+  transform: rotate(20deg);
+  opacity: 0;
+}
+.btn-cta.btn-lighting:hover::after { opacity: 1; animation: sheen 1s linear forwards; }
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+/* ===== Top menu nav pills ===== */
+.nav-pill {
+  color: rgb(71 85 105); /* slate-600 */
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+.nav-pill:hover { color: #2563eb; background: rgba(59, 130, 246, 0.08); }
+.nav-pill--active {
+  color: #2563eb;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(147, 197, 253, 0.7);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+}
+ 
+ html,
+ body {
+   @apply bg-white dark:bg-gray-950;
+ 
+   @media (prefers-color-scheme: dark) {
+     color-scheme: dark;
+   }
+ }
+ 
+ 
+ /* Global CSS variables and utilities migrated from CRACO */
+ :root {
+   --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+   --font-poppins: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+   /* Theme color tokens used by UI components */
+   --background: 0 0% 100%;
+   --foreground: 0 0% 3.9%;
+   --card: 0 0% 100%;
+   --card-foreground: 0 0% 3.9%;
+   --popover: 0 0% 100%;
+   --popover-foreground: 0 0% 3.9%;
+   --primary: 0 0% 9%;
+   --primary-foreground: 0 0% 98%;
+   --secondary: 0 0% 96.1%;
+   --secondary-foreground: 0 0% 9%;
+   --muted: 0 0% 96.1%;
+   --muted-foreground: 0 0% 45.1%;
+   --accent: 0 0% 96.1%;
+   --accent-foreground: 0 0% 9%;
+   --destructive: 0 84.2% 60.2%;
+   --destructive-foreground: 0 0% 98%;
+   --border: 0 0% 89.8%;
+   --input: 0 0% 89.8%;
+   --ring: 0 0% 3.9%;
+   --radius: 0.5rem;
+ }
+ 
+ .dark {
+   --background: 0 0% 3.9%;
+   --foreground: 0 0% 98%;
+   --card: 0 0% 3.9%;
+   --card-foreground: 0 0% 98%;
+   --popover: 0 0% 3.9%;
+   --popover-foreground: 0 0% 98%;
+   --primary: 0 0% 98%;
+   --primary-foreground: 0 0% 9%;
+   --secondary: 0 0% 14.9%;
+   --secondary-foreground: 0 0% 98%;
+   --muted: 0 0% 14.9%;
+   --muted-foreground: 0 0% 63.9%;
+   --accent: 0 0% 14.9%;
+   --accent-foreground: 0 0% 98%;
+   --destructive-foreground: 0 0% 98%;
+   --border: 0 0% 14.9%;
+   --input: 0 0% 14.9%;
+   --ring: 0 0% 83.1%;
+ }
+  /* Typography defaults */
+  body {
+    font-family: var(--font-inter);
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+  }
+  /* Utility: gradient text used in Header/Footer */
+  .gradient-text {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+  }
+ 
+ /* ===== Custom animations and utilities migrated from CRACO ===== */
+ @keyframes fadeInUp {
+   from { opacity: 0; transform: translateY(60px); }
+   to { opacity: 1; transform: translateY(0); }
+ }
+ @keyframes fadeInDown {
+   from { opacity: 0; transform: translateY(-60px); }
+   to { opacity: 1; transform: translateY(0); }
+ }
+ @keyframes fadeInLeft {
+   from { opacity: 0; transform: translateX(-60px); }
+   to { opacity: 1; transform: translateX(0); }
+ }
+ @keyframes fadeInRight {
+   from { opacity: 0; transform: translateX(60px); }
+   to { opacity: 1; transform: translateX(0); }
+ }
+ @keyframes scaleIn {
+   from { opacity: 0; transform: scale(0.8); }
+   to { opacity: 1; transform: scale(1); }
+ }
+ @keyframes float {
+   0%, 100% { transform: translateY(0); }
+   50% { transform: translateY(-10px); }
+ }
+ @keyframes gentleFloat {
+   0%, 100% { transform: translateY(0) rotate(0); }
+   25% { transform: translateY(-5px) rotate(1deg); }
+   50% { transform: translateY(-8px) rotate(0); }
+   75% { transform: translateY(-3px) rotate(-1deg); }
+ }
+ @keyframes slideInUp { 0% { transform: translateY(100px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+ @keyframes slideInDown { 0% { transform: translateY(-100px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+ @keyframes zoomIn { 0% { transform: scale(0.3); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1); } }
+ @keyframes rotateIn { 0% { transform: rotate(-200deg); opacity: 0; } 100% { transform: rotate(0); opacity: 1; } }
+ @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+ @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+ 
+ .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+ .animate-fadeInDown { animation: fadeInDown 0.8s ease-out forwards; }
+ .animate-fadeInLeft { animation: fadeInLeft 0.8s ease-out forwards; }
+ .animate-fadeInRight { animation: fadeInRight 0.8s ease-out forwards; }
+ .animate-scaleIn { animation: scaleIn 0.8s ease-out forwards; }
+ .animate-gentleFloat { animation: gentleFloat 4s ease-in-out infinite; }
+ .animate-slideInUp { animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+ .animate-slideInDown { animation: slideInDown 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+ .animate-zoomIn { animation: zoomIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+ .animate-rotateIn { animation: rotateIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+ .animate-gradient { background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #06b6d4, #10b981); background-size: 400% 400%; animation: gradientShift 4s ease infinite; }
+ .animate-spin-slow { animation: spinSlow 10s linear infinite; }
+ 
+ .delay-100 { animation-delay: 100ms; }
+ .delay-200 { animation-delay: 200ms; }
+ .delay-300 { animation-delay: 300ms; }
+ .delay-400 { animation-delay: 400ms; }
+ .delay-500 { animation-delay: 500ms; }
+ .delay-600 { animation-delay: 600ms; }
+ .delay-700 { animation-delay: 700ms; }
+ .delay-800 { animation-delay: 800ms; }
+ 
+ .hover-lift { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+ .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); }
+ .hover-glow { transition: all 0.3s ease; position: relative; }
+ .hover-rotate { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+ .hover-rotate:hover { transform: rotate(5deg); }
+ 
+ .particles { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+ .particle { position: absolute; width: 4px; height: 4px; background: rgba(59,130,246,0.3); border-radius: 50%; animation: float 6s ease-in-out infinite; }
+  .typing-text { overflow: hidden; border-right: 3px solid #3b82f6; white-space: nowrap; margin: 0 auto; animation: typewriter 3s steps(40, end), blinkCursor 0.75s step-end infinite; }
+  @keyframes typewriter { from { width: 0; } to { width: 100%; } }
+  @keyframes blinkCursor { from, to { border-color: transparent; } 50% { border-color: #3b82f6; } }
+
+/* ===== CTA gradient + lighting effects to match original CRACO ===== */
+.btn-gradient {
+  background-image: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #2563eb 100%);
+  background-size: 200% 100%;
+  color: #fff;
+}
+.btn-gradient:hover { background-position: 100% 0; }
+
+.btn-lighting {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+}
+.btn-lighting:hover { box-shadow: 0 15px 30px rgba(124, 58, 237, 0.35); }
+
+/* Sheen/lighting sweep */
+.btn-lighting::after {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(
+    circle at 10% 10%,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%
+  );
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.btn-lighting:hover::after { opacity: 1; animation: sheen 1s linear forwards; }
+
+@keyframes sheen {
+  0% { transform: translate(-30%, -30%) rotate(25deg); }
+  100% { transform: translate(30%, 30%) rotate(25deg); }
+}
+
+/* Magnetic button subtle lift + sheen (used on project cards) */
+.magnetic-button { position: relative; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.magnetic-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(2, 132, 199, 0.2); }
+.magnetic-button::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), rgba(255,255,255,0) 40%);
+  transform: rotate(20deg);
+  opacity: 0;
+}
+.magnetic-button:hover::before { opacity: 1; animation: sheen 1s linear forwards; }
+
+/* ===== Global visual polish ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Badge helpers */
+.badge-chip {
+  background: #fff;
+  color: rgb(71 85 105); /* slate-600 */
+  border: 1px solid rgba(226, 232, 240, 0.9); /* slate-200 */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.badge-chip:hover {
+  color: rgb(29 78 216); /* blue-700 */
+  border-color: rgb(147 197 253); /* blue-300 */
 }

@@ -6,10 +6,10 @@ import ProjectsSection from "../components/sections/ProjectsSection";
 import BlogSection from "../components/sections/BlogSection";
 import ContactSection from "../components/sections/ContactSection";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
-    { title: "Daouda Beye - Architecte Logiciel & DevOps" },
-    { name: "description", content: "Portfolio personnel migré vers Cloudflare React Router." },
+    { title: "Mamadou Beye - Data Analyst" },
+    { name: "description", content: "Portfolio personnel de Mamadou Beye, Data Analyst." },
   ];
 }
 

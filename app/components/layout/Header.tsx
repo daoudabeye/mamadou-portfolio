@@ -34,14 +34,13 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200" : "bg-transparent"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200" : "bg-transparent"
+          }`}
       >
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16 lg:h-20">
             <Link to="/" className="text-2xl lg:text-3xl font-bold gradient-text hover:scale-105 transition-transform duration-300">
-              Daouda Beye
+              Mamadou Beye
             </Link>
 
             <nav className="hidden lg:flex items-center space-x-4">
@@ -51,9 +50,8 @@ export default function Header() {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`flex items-center space-x-2 nav-pill group ${
-                      isActive(item.path) ? "nav-pill nav-pill--active" : ""
-                    }`}
+                    className={`flex items-center space-x-2 nav-pill group ${isActive(item.path) ? "nav-pill nav-pill--active" : ""
+                      }`}
                   >
                     <Icon size={18} className="group-hover:scale-110 transition-transform" />
                     <span className="font-medium">{item.label}</span>
@@ -91,11 +89,10 @@ export default function Header() {
                       key={item.path}
                       to={item.path}
                       onClick={() => setIsMenuOpen(false)}
-                      className={`flex items-center space-x-4 p-4 rounded-xl transition-all duration-300 ${
-                        isActive(item.path)
-                          ? "bg-blue-100 text-blue-600 border border-blue-200"
-                          : "text-slate-600 hover:text-blue-600 hover:bg-blue-50"
-                      }`}
+                      className={`flex items-center space-x-4 p-4 rounded-xl transition-all duration-300 ${isActive(item.path)
+                        ? "bg-blue-100 text-blue-600 border border-blue-200"
+                        : "text-slate-600 hover:text-blue-600 hover:bg-blue-50"
+                        }`}
                     >
                       <div className={`p-2 rounded-lg ${isActive(item.path) ? "bg-blue-200" : "bg-slate-100"}`}>
                         <Icon size={20} />
@@ -105,7 +102,7 @@ export default function Header() {
                         <div className="text-sm text-slate-500">{item.description}</div>
                       </div>
                       {isActive(item.path) && (
-                        <Badge variant="secondary" className="bg-blue-100 text-blue-600">
+                        <Badge className="bg-blue-100 text-blue-600">
                           Actuel
                         </Badge>
                       )}

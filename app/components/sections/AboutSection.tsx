@@ -2,15 +2,24 @@ import { Loader2, Zap, Code } from "lucide-react";
 import { useProfile } from "../../hooks/useApi";
 
 export default function AboutSection() {
-  const { data: profileData } = useProfile();
-  const profile = (profileData as any)?.data || {};
+  // const { data: profileData } = useProfile();
+  // const profile = (profileData as any)?.data || {};
+  const profile = {
+    name: "Mamadou Beye",
+    bio: "Data analyst passionné, je transforme vos données en insights puissants pour guider vos décisions stratégiques. Fort de l'expertise acquise lors de ma formation intensive et de mes expériences professionnelles en gestion de projet, je suis capable d'intervenir sur l'ensemble du cycle de vie de la donnée, de la collecte à la modélisation prédictive.",
+    experience_years: 5,
+    projects_count: 10,
+    technologies_count: 8,
+    countries_count: 2
+  };
+
   const reducedMotion = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const stats = [
-    { number: `${profile.experience_years || 5}+`, label: "Années d'expérience", color: "from-blue-500 to-blue-600" },
-    { number: `${profile.projects_count || 50}+`, label: "Projets réalisés", color: "from-purple-500 to-purple-600" },
-    { number: `${profile.technologies_count || 15}+`, label: "Technologies maîtrisées", color: "from-green-500 to-green-600" },
-    { number: `${profile.countries_count || 3}`, label: "Pays d'intervention", color: "from-orange-500 to-orange-600" },
+    { number: `${profile.experience_years}+`, label: "Années d'expérience", color: "from-blue-500 to-blue-600" },
+    { number: `${profile.projects_count}+`, label: "Projets Data", color: "from-purple-500 to-purple-600" },
+    { number: `${profile.technologies_count}+`, label: "Technologies", color: "from-green-500 to-green-600" },
+    { number: `${profile.countries_count}`, label: "Expériences Pro", color: "from-orange-500 to-orange-600" },
   ];
 
   return (
@@ -21,15 +30,14 @@ export default function AboutSection() {
             <h2 className="text-4xl md:text-5xl font-bold mb-5 gradient-text">À propos de moi</h2>
             <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full" />
             <p className="mt-5 text-slate-600 max-w-3xl mx-auto text-lg">
-              Aperçu de mon parcours, de ma philosophie de travail et de mes résultats.
+              De la gestion de projet à l'analyse de données : une approche orientée résultats.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8">
               <p className="text-xl text-slate-700 leading-relaxed font-medium">
-                {profile.bio ||
-                  "Architecte logiciel passionné par l'innovation et l'excellence technique. Avec plus de 5 ans d'expérience dans le développement d'applications web modernes, je me spécialise dans la création de solutions robustes et évolutives."}
+                {profile.bio}
               </p>
 
               <div className="grid grid-cols-2 gap-6">

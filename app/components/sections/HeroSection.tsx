@@ -7,8 +7,15 @@ export default function HeroSection({ scrollToSection }: { scrollToSection: (id:
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isLoaded, setIsLoaded] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const { data: profileData } = useProfile();
-  const profile = (profileData as any)?.data || {};
+  // const { data: profileData } = useProfile();
+  // const profile = (profileData as any)?.data || {};
+  const profile = {
+    name: "Mamadou Beye",
+    title: "Data Analyst",
+    github: "",
+    linkedin: "https://www.linkedin.com/in/mamadou-beye-877979208",
+    email: "mamadoubeyesamba@yahoo.fr"
+  };
 
   useEffect(() => {
     setIsLoaded(true);

@@ -5,13 +5,14 @@ import { Separator } from "../ui/separator";
 import { useProfile } from "../../hooks/useApi";
 
 export default function Footer() {
-  const { data: profileData } = useProfile();
-  const profile = profileData?.data || {};
+  // const { data: profileData } = useProfile();
+  // const profile = profileData?.data || {};
+  const profile = { name: "Mamadou Beye", email: "mamadoubeyesamba@yahoo.fr", linkedin: "https://www.linkedin.com/in/mamadou-beye-877979208" };
 
   const socialLinks = [
-    { href: profile.github || "https://github.com/daoudabeye", icon: Github, label: "GitHub", color: "hover:text-gray-800" },
-    { href: profile.linkedin || "https://www.linkedin.com/in/daouda-beye-4035a760/", icon: Linkedin, label: "LinkedIn", color: "hover:text-blue-600" },
-    { href: `mailto:${profile.email || "dev@ikawaari.com"}`, icon: Mail, label: "Email", color: "hover:text-red-500" },
+    // { href: profile.github || "https://github.com/daoudabeye", icon: Github, label: "GitHub", color: "hover:text-gray-800" },
+    { href: profile.linkedin, icon: Linkedin, label: "LinkedIn", color: "hover:text-blue-600" },
+    { href: `mailto:${profile.email}`, icon: Mail, label: "Email", color: "hover:text-red-500" },
   ];
 
   const navigationLinks = [
@@ -22,7 +23,7 @@ export default function Footer() {
     { to: "/contact", label: "Contact" },
   ];
 
-  const services = ["Architecture logicielle", "Développement web", "DevOps & Cloud", "Consulting fintech"];
+  const services = ["Analyse de données", "Business Intelligence", "Machine Learning", "Dashboarding"];
 
   return (
     <footer className="bg-slate-900 text-white relative overflow-hidden">
@@ -42,10 +43,9 @@ export default function Footer() {
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-4 gap-8 mb-12">
               <div className="col-span-2">
-                <div className="text-4xl font-bold mb-4 gradient-text">{profile.name || "Daouda Beye"}</div>
+                <div className="text-4xl font-bold mb-4 gradient-text">{profile.name}</div>
                 <p className="text-slate-400 mb-6 text-lg leading-relaxed">
-                  Architecte logiciel passionné par l'innovation et l'excellence technique. Je transforme les idées en solutions
-                  numériques performantes.
+                  Data Analyst passionné, je transforme vos données en leviers de performance.
                 </p>
                 <div className="flex space-x-4">
                   {socialLinks.map((social, index) => (

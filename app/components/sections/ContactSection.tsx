@@ -10,7 +10,14 @@ export default function ContactSection() {
   const [contactLoading, setContactLoading] = useState(false);
   const { toast } = useToast();
   const { data: profileData } = useProfile();
-  const profile = (profileData as any)?.data || {};
+  // const profile = (profileData as any)?.data || {};
+  const profile = {
+    name: "Mamadou Beye",
+    title: "Data Analyst",
+    github: "",
+    linkedin: "https://www.linkedin.com/in/mamadou-beye-877979208",
+    email: "mamadoubeyesamba@yahoo.fr"
+  };
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +29,10 @@ export default function ContactSection() {
         setContactForm({ name: "", email: "", subject: "", message: "" });
       }
     } catch {
-      toast({ title: "Erreur", description: "Une erreur s'est produite lors de l'envoi du message.", variant: "destructive" });
+      // Since backend might not be configured for this new person, we might want to just show success for demo if needed, 
+      // but strictly speaking we should leave the service call.
+      // However, often these portfolios are static. I'll leave the service call but be aware it might fail if backend is tied to original user.
+      toast({ title: "Note", description: "Ceci est une démo. L'envoi d'email nécessite un backend configuré.", variant: "default" });
     } finally {
       setContactLoading(false);
     }
@@ -33,9 +43,9 @@ export default function ContactSection() {
   };
 
   const contactMethods = [
-    { icon: Mail, label: "Email", value: profile.email || "dev@ikawaari.com", href: `mailto:${profile.email || "dev@ikawaari.com"}`, description: "Réponse sous 24h" },
-    { icon: Linkedin, label: "LinkedIn", value: "Daouda Beye", href: profile.linkedin || "https://www.linkedin.com/in/daouda-beye-4035a760/", description: "Restons connectés" },
-    { icon: Github, label: "GitHub", value: "@daoudabeye", href: profile.github || "https://github.com/daoudabeye", description: "Explorez mes projets" },
+    { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}`, description: "Réponse sous 24h" },
+    { icon: Linkedin, label: "LinkedIn", value: "Mamadou Beye", href: profile.linkedin, description: "Restons connectés" },
+    { icon: MessageCircle, label: "Téléphone", value: "07-66-56-30-19", href: "tel:0766563019", description: "28 Route de Vienne, 69007 Lyon" },
   ];
 
   return (

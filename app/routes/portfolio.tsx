@@ -4,7 +4,7 @@ import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Github, ExternalLink, Play, Search, Code, Smartphone, Globe, Database, ArrowRight, Eye, Heart, Star, MessageCircle, Users, Calendar } from "lucide-react";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [{ title: "Portfolio - Mes Réalisations" }];
 }
 
@@ -13,17 +13,48 @@ export default function Portfolio() {
   const [searchTerm, setSearchTerm] = useState("");
 
   const categories = [
-    { id: "all", label: "Tous les projets", count: 12 },
-    { id: "web", label: "Web Apps", count: 6 },
-    { id: "mobile", label: "Mobile", count: 3 },
-    { id: "api", label: "APIs", count: 2 },
-    { id: "ecommerce", label: "E-commerce", count: 1 },
+    { id: "all", label: "Tous les projets", count: 2 },
+    { id: "bi", label: "Business Intelligence", count: 1 },
+    { id: "ml", label: "Machine Learning", count: 1 },
   ];
 
   const projects = [
-    { id: 1, title: "E-commerce Platform", description: "Plateforme e-commerce complète avec gestion des commandes, paiements et analytics", longDescription: "Une solution e-commerce moderne...", image: "/api/placeholder/600/400", category: "ecommerce", technologies: ["React", "Node.js", "MongoDB", "Stripe", "Redis"], demoUrl: "https://demo-ecommerce.example.com", githubUrl: "https://github.com/username/ecommerce-platform", featured: true, status: "Terminé", client: "TechStore", duration: "3 mois", year: "2024", likes: 45, views: 1200 },
-    { id: 2, title: "Task Management App", description: "Application de gestion de tâches collaborative avec temps réel", longDescription: "Application web moderne...", image: "/api/placeholder/600/400", category: "web", technologies: ["Next.js", "Socket.io", "PostgreSQL", "Prisma", "Tailwind"], demoUrl: "https://taskapp-demo.example.com", githubUrl: "https://github.com/username/task-manager", featured: true, status: "En cours", client: "StartupTech", duration: "2 mois", year: "2024", likes: 32, views: 890 },
-    { id: 3, title: "Mobile Banking App", description: "Application bancaire mobile sécurisée avec biométrie", longDescription: "Application mobile native...", image: "/api/placeholder/600/400", category: "mobile", technologies: ["React Native", "TypeScript", "Firebase", "Biometrics"], demoUrl: null, githubUrl: null, featured: false, status: "Terminé", client: "FinanceBank", duration: "4 mois", year: "2023", likes: 67, views: 2100 },
+    {
+      id: 1,
+      title: "Projet 1 (POWER BI)",
+      description: "Requêtes SQL, KPI (Vente, RH, Finance, Logistique), Nettoyage Power Query, Dashboard.",
+      longDescription: "Requêtes SQL. Identifier les KPI en Vente, RH, Finance et logistique. Nettoyage de données dans Power Query. Transformation et chargement de données. Elaboration de rapports. Dashboard (Tableau de bord).",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+      category: "bi",
+      technologies: ["Power BI", "SQL", "Power Query", "DAX"],
+      demoUrl: null,
+      githubUrl: null,
+      featured: true,
+      status: "Terminé",
+      client: "Projet Académique",
+      duration: "Projet 1",
+      year: "2025",
+      likes: 24,
+      views: 150
+    },
+    {
+      id: 2,
+      title: "Projet 2 (MACHINE LEARNING)",
+      description: "Système de recommandation de films, Analyse exploratoire (EDA), API, Streamlit.",
+      longDescription: "Système de recommandation de films. Analyse exploratoire de données (EDA). Création d’une API et d’une interface web. Python | Streamlit. Nettoyage des données et gestion des données manquantes. Collecte de données externes par web scraping et requêtes API. Régression logistique (classification supervisée et non supervisée).",
+      image: "https://images.unsplash.com/photo-1596495577886-d920f1fb7238?q=80&w=2074&auto=format&fit=crop",
+      category: "ml",
+      technologies: ["Python", "Streamlit", "Scikit-learn", "API", "Web Scraping"],
+      demoUrl: null,
+      githubUrl: null,
+      featured: true,
+      status: "Terminé",
+      client: "Projet Académique",
+      duration: "Projet 2",
+      year: "2025",
+      likes: 45,
+      views: 320
+    },
   ];
 
   const filteredProjects = projects.filter((project) => {
@@ -39,27 +70,21 @@ export default function Portfolio() {
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case "web":
-        return Globe;
-      case "mobile":
-        return Smartphone;
-      case "api":
-        return Database;
-      case "ecommerce":
-        return Code;
+      case "bi":
+        return Database; // Or ChartBar if imported
+      case "ml":
+        return Code; // Or Brain/Sparkles
       default:
         return Code;
     }
   };
 
   const getStatusColor = (status: string) => {
-    switch (status) {
+    switch (status) { // Keep existing logic
       case "Terminé":
         return "bg-green-100 text-green-600";
       case "En cours":
         return "bg-blue-100 text-blue-600";
-      case "En pause":
-        return "bg-yellow-100 text-yellow-600";
       default:
         return "bg-gray-100 text-gray-600";
     }

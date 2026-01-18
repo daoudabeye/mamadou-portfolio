@@ -2,16 +2,17 @@ import type { Route } from "./+types/about";
 import AboutSection from "../components/sections/AboutSection";
 import SkillsSection from "../components/sections/SkillsSection";
 
-export function meta({}: Route.MetaArgs) {
-  return [{ title: "À propos - Daouda Beye | Architecte Logiciel" }];
+export function meta({ }: Route.MetaArgs) {
+  return [{ title: "À propos - Mamadou Beye | Data Analyst" }];
 }
 
 export default function About() {
   const timeline = [
-    { year: "2024", title: "Architecte Logiciel Senior", company: "Freelance", description: "Conseil en architecture, développement d'applications web modernes et accompagnement d'équipes techniques." },
-    { year: "2022", title: "Lead Developer", company: "Fintech Startup", description: "Direction technique d'une équipe de 8 développeurs, architecture microservices et migration cloud." },
-    { year: "2020", title: "Développeur Full Stack", company: "Tech Company", description: "Développement d'applications React/Node.js, pipelines CI/CD et optimisation des performances." },
-    { year: "2019", title: "Diplôme d'Ingénieur", company: "École d'Ingénieur", description: "Spécialisation en informatique et systèmes d'information, mention très bien." },
+    { year: "2025", title: "Data Analyst", company: "Wild Code School", description: "Formation intensive Data Analyst (Bac+3/4). Python, SQL, Power BI, Machine Learning." },
+    { year: "2021-2026", title: "Chargé de projets", company: "VDM_LYON", description: "Gestion des risques, gestion budgétaire et financière, suivi et évaluation de projets, gestion des calendriers." },
+    { year: "2021", title: "Master 2 Gestion des entreprises", company: "Université de Toulon", description: "Diplôme obtenu." },
+    { year: "2020", title: "Master 2 Gestion de projets", company: "Université de Grenoble", description: "Diplôme obtenu." },
+    { year: "2015-2017", title: "Conseiller commercial", company: "PCCI-DAKAR", description: "Gestion de la relation client, gestion de portefeuille, réclamations, fidélisation." },
   ];
 
   return (
